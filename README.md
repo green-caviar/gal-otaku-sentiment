@@ -6,7 +6,7 @@
 - 詳しい記録：[docs/details.md](docs/details.md)
 - ラベル付きデータ：[data/labeled_data.csv](data/labeled_data.csv)
 - 第2回の提出時点（2026-11-16）：tag [`l2-submission`](https://github.com/green-caviar/gal-otaku-sentiment/tree/l2-submission)
-- 続き：「データと評価」の演習で、同じデータと出力を混同行列と評価尺度で測り直す（下の「評価の測り直し」）
+- 続き：「データと評価」の演習で、同じデータと出力を混同行列と評価尺度で測り直した。レポート：[docs/eval_report.md](docs/eval_report.md)、各回の値：[results/evaluation.txt](results/evaluation.txt)（下の「評価の測り直し」）
 
 ## 結果の要約
 
@@ -22,6 +22,7 @@
 README.md                  このファイル（概要・地図・列の意味・再現手順）
 docs/report.md             提出用のレポート（要点、2ページ）
 docs/details.md            詳しい記録（投稿ごとの結果、推論時間、ペルソナの仮定、追加の比較）
+docs/eval_report.md        「データと評価」の演習レポート（混同行列・評価尺度・エラー分析、2ページ）
 data/labeled_data.csv      入力：自作の投稿と正解ラベル
 prompts/zeroshot.txt       入力：LLM zero-shot のプロンプト
 prompts/persona.txt        入力：LLM ペルソナ推論のプロンプト
@@ -33,6 +34,7 @@ outputs/timing.csv         記録：各回の実行時間とトークン数
 src/run.py                 処理：ルールで判定し、全手法の正解数を数える
 src/evaluate.py            処理：混同行列と評価尺度（正解率、クラスごとの適合率・再現率・F値）を出す
 results/predictions.csv    結果：run.py が作る集計
+results/evaluation.txt     結果：src/evaluate.py の出力（各回の混同行列と評価尺度）
 results/personas.md        結果：ペルソナ推論が各回に仮定したペルソナ（outputs/persona/runN.md から抜き出し）
 ```
 
@@ -85,4 +87,4 @@ python3 src/run.py
 python3 src/evaluate.py
 ```
 
-第2回と同じデータ・保存済みの出力を読み、ポジを positive とした混同行列と、正解率・クラスごとの適合率・再現率・F値を出す。LLM の2手法は5回ずつ実行したので、尺度は回ごとに計算して平均 ± 標本標準偏差（ddof=1）で示し、5回分を合計した混同行列（12投稿×5回＝延べ60判定）は別に示す。最後の検算に scikit-learn を使う（`pip install scikit-learn`。Colab には最初から入っている）。
+第2回と同じデータ・保存済みの出力を読み、ポジを positive とした混同行列と、正解率・クラスごとの適合率・再現率・F値を出す。LLM の2手法は5回ずつ実行したので、尺度は回ごとに計算して平均 ± 標本標準偏差（ddof=1）で示し、5回分を合計した混同行列（12投稿×5回＝延べ60判定）は別に示す。最後の検算に scikit-learn を使う（`pip install scikit-learn`。Colab には最初から入っている）。出力は `results/evaluation.txt` に保存した（`python3 src/evaluate.py > results/evaluation.txt`）。
